@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Login";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+            <div class="card shadow-sm my-5">
+                <div class="card-body">
+                    <h4 class="card-title mb-3 text-center">Sign in</h4>
+
+                    <form asp-action="Login" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+                        <div asp-validation-summary="All" class="alert alert-danger d-none" role="alert"></div>
+
+                        <div class="mb-3 form-floating">
+                            <input name="username" type="text" class="form-control" />
+                            <label for="username">Username</label>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input name="password" type="password" class="form-control" />
+                            <label for="password">Password</label>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Don't have an account? <a asp-action="Register">Register</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

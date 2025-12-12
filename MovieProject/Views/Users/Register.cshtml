@@ -1,0 +1,52 @@
+﻿@model MovieProject.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="card shadow-sm my-5">
+                <div class="card-body">
+                    <h4 class="card-title mb-3 text-center">Create an account</h4>
+
+                    <form asp-action="Register" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="All" class="alert alert-danger d-none" role="alert"></div>
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="Username" class="form-control"  />
+                            <label asp-for="Username">Username</label>
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="Email" class="form-control"  />
+                            <label asp-for="Email">Email</label>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="PasswordHash" type="password" class="form-control"  />
+                            <label asp-for="PasswordHash">Password</label>
+                            <span asp-validation-for="PasswordHash" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Register</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">Already have an account? <a asp-action="Login">Login</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

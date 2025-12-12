@@ -1,0 +1,105 @@
+﻿@model MovieProject.Models.Movie
+
+@{
+    ViewData["Title"] = "Create Movie";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm my-4">
+                <div class="card-body">
+                    <h4 class="card-title mb-3">Create Movie</h4>
+
+                    <form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="Title" class="form-control"/>
+                            <label asp-for="Title">Title</label>
+                            <div class="invalid-feedback">
+                                <span asp-validation-for="Title"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="Director" class="form-control"/>
+                            <label asp-for="Director">Director</label>
+                            <div class="invalid-feedback">
+                                <span asp-validation-for="Director"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-floating">
+                            <input asp-for="ReleaseYear" type="number" class="form-control"/>
+                            <label asp-for="ReleaseYear">Release Year</label>
+                            <div class="invalid-feedback">
+                                <span asp-validation-for="ReleaseYear"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="A short synopsis..."></textarea>
+                            <div class="invalid-feedback">
+                                <span asp-validation-for="Description"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Cover image (optional)</label>
+                            <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.gif" class="form-control" id="imageFile" />
+                            <div class="form-text">Max 2 MB. Allowed: .jpg, .jpeg, .png, .gif</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <img id="preview" src="/images/movies/Placeholder.png" alt="" class="img-fluid rounded" style="max-height:240px; display:none;" />
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Create</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        (function () {
+            const input = document.getElementById('imageFile');
+            const preview = document.getElementById('preview');
+
+            if (!input) return;
+
+            input.addEventListener('change', function () {
+                const file = input.files && input.files[0];
+                if (!file) {
+                    preview.style.display = 'none';
+                    preview.src = '';
+                    return;
+                }
+
+                const allowed = ['image/jpeg', 'image/png', 'image/gif'];
+                if (!allowed.includes(file.type) || file.size > 2 * 1024 * 1024) {
+                    preview.style.display = 'none';
+                    preview.src = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            });
+        })();
+    </script>
+}

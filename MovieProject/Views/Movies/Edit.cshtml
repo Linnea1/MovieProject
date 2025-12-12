@@ -1,0 +1,56 @@
+﻿@model MovieProject.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Director"></label>
+        <input asp-for="Director" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="ReleaseYear"></label>
+        <input asp-for="ReleaseYear" />
+        <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Replace cover image</label>
+        <input type="file" name="imageFile" accept=".jpg,.jpeg,.png,.gif" />
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.coverImageUrl))
+    {
+        <div>
+            <p>Current image:</p>
+            <img src="@Model.coverImageUrl" alt="cover" style="max-width:200px;" />
+        </div>
+    }
+
+    <button type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

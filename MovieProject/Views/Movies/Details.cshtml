@@ -1,0 +1,52 @@
+﻿@model MovieProject.Models.Movie
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = Model?.Title ?? "Movie";
+    var currentIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+    int.TryParse(currentIdClaim, out var currentUserId);
+    var isOwner = Model != null && currentUserId > 0 && Model.UserId == currentUserId;
+}
+
+<h1>Details</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        @{
+            var imgSrc = string.IsNullOrEmpty(Model?.coverImageUrl)
+                ? "/images/movies/Placeholder.png"
+                : Model.coverImageUrl;
+        }
+        <img src="@imgSrc" class="img-fluid rounded mb-3" alt="Cover image for @Model?.Title" />
+    </div>
+
+    <div class="col-md-8">
+        <h2>@Model?.Title</h2>
+        <p class="text-muted">
+            @Model?.Director
+            @if(Model?.ReleaseYear > 0) { <text> &middot; @Model.ReleaseYear</text> }
+        </p>
+
+        <h5>Description</h5>
+        <p>@Model?.Description</p>
+
+        @if(Model?.User != null)
+        {
+            <p class="small text-muted">Added by: @Model.User.Username</p>
+        }
+
+        <div class="mt-4 d-flex gap-2">
+            <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+
+            @if (isOwner)
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Edit</a>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Delete this movie?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger">Delete</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
